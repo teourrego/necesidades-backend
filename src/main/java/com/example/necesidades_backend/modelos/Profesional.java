@@ -3,6 +3,7 @@ package com.example.necesidades_backend.modelos;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import java.util.List;
 
 @Entity
 @Table(name = "profesionales")
@@ -21,7 +22,11 @@ public class Profesional {
     @Email
     private String contacto; // Correo o Teléfono
 
-    // Getters y Setters
+    // Relación inversa con NecesidadApoyo (1 profesional puede tener varias necesidades)
+    @OneToMany(mappedBy = "profesional", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<NecesidadApoyo> necesidadesApoyo;
+
+    // --- Getters y Setters ---
     public Long getId() {
         return id;
     }
@@ -53,4 +58,13 @@ public class Profesional {
     public void setContacto(String contacto) {
         this.contacto = contacto;
     }
+
+    public List<NecesidadApoyo> getNecesidadesApoyo() {
+        return necesidadesApoyo;
+    }
+
+    public void setNecesidadesApoyo(List<NecesidadApoyo> necesidadesApoyo) {
+        this.necesidadesApoyo = necesidadesApoyo;
+    }
 }
+

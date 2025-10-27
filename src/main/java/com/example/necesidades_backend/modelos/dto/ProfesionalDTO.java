@@ -11,8 +11,9 @@ public class ProfesionalDTO {
     @NotBlank
     private String area;
 
-    @Email
+    @Email(message = "El correo debe tener un formato válido")
     private String contacto;
+
 
     // Getters y Setters
     public String getNombre() {
